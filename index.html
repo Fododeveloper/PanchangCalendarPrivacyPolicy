@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Panchang Calendar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --card-bg: #ffffff;
+            --header-gradient-start: #FF6B35;
+            --header-gradient-end: #F7931E;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --accent-color: #FF6B35;
+            --accent-light: #FFE0B2;
+            --highlight-bg-start: #FFF3E0;
+            --highlight-bg-end: #FFE0B2;
+            --info-card-bg: #F5F5F5;
+            --info-card-border: #E0E0E0;
+            --contact-bg-start: #E3F2FD;
+            --contact-bg-end: #BBDEFB;
+            --contact-accent: #1976D2;
+            --footer-bg: #263238;
+            --footer-text: #ffffff;
+            --success-bg-start: #E8F5E9;
+            --success-bg-end: #C8E6C9;
+            --success-border: #4CAF50;
+            --success-text: #2E7D32;
+        }
+
+        [data-theme="dark"] {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --card-bg: #1f1f1f;
+            --header-gradient-start: #FF6B35;
+            --header-gradient-end: #F7931E;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent-color: #FF8A65;
+            --accent-light: #4a3f35;
+            --highlight-bg-start: #2d2416;
+            --highlight-bg-end: #3a2f1a;
+            --info-card-bg: #2a2a2a;
+            --info-card-border: #3a3a3a;
+            --contact-bg-start: #1a2332;
+            --contact-bg-end: #1e2a3a;
+            --contact-accent: #64B5F6;
+            --footer-bg: #0d0d0d;
+            --footer-text: #e0e0e0;
+            --success-bg-start: #1a2e1a;
+            --success-bg-end: #1e3a1e;
+            --success-border: #66BB6A;
+            --success-text: #81C784;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes explodeZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(150);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes iconRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.5);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 15px;
+            line-height: 1.8;
+            transition: background 0.5s ease;
+        }
+
+        /* Floating Animated Symbols */
+        .floating-symbols {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .symbol {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .symbol:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            font-size: 2.5rem;
+        }
+
+        .symbol:nth-child(2) {
+            top: 20%;
+            left: 80%;
+            animation-delay: 1s;
+            font-size: 2rem;
+        }
+
+        .symbol:nth-child(3) {
+            top: 40%;
+            left: 15%;
+            animation-delay: 2s;
+            font-size: 3rem;
+        }
+
+        .symbol:nth-child(4) {
+            top: 60%;
+            left: 85%;
+            animation-delay: 1.5s;
+            font-size: 2.2rem;
+        }
+
+        .symbol:nth-child(5) {
+            top: 75%;
+            left: 20%;
+            animation-delay: 3s;
+            font-size: 2.8rem;
+        }
+
+        .symbol:nth-child(6) {
+            top: 85%;
+            left: 70%;
+            animation-delay: 2.5s;
+            font-size: 2rem;
+        }
+
+        .symbol:nth-child(7) {
+            top: 30%;
+            left: 50%;
+            animation-delay: 1.2s;
+            font-size: 2.3rem;
+        }
+
+        .symbol:nth-child(8) {
+            top: 55%;
+            left: 45%;
+            animation-delay: 2.8s;
+            font-size: 2.6rem;
+        }
+
+        /* Advanced Theme Toggle - Icon Only */
+        .theme-toggle-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 3px solid var(--accent-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: visible;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            border-color: var(--header-gradient-end);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .theme-toggle.exploding {
+            animation: explodeZoom 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .theme-icon {
+            font-size: 2em;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .theme-toggle:hover .theme-icon {
+            transform: rotate(180deg) scale(1.2);
+        }
+
+        .theme-toggle.clicked .theme-icon {
+            animation: iconRotate 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto 0;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--header-gradient-start) 0%, var(--header-gradient-end) 100%);
+            padding: 50px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "📅";
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.1;
+            top: -40px;
+            right: -30px;
+            animation: spin 20s linear infinite;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .header .app-name {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px 50px;
+            color: var(--text-primary);
+            transition: color 0.5s ease;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .section:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .section:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .section:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .section:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .section:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .section:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .date-info {
+            background: linear-gradient(135deg, var(--highlight-bg-start) 0%, var(--highlight-bg-end) 100%);
+            padding: 18px 28px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            transition: all 0.5s ease;
+            transform-origin: left;
+        }
+
+        .date-info:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .date-info p {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .date-info span {
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.8em;
+            margin: 35px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent-light);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        h2::before {
+            content: "✦";
+            margin-right: 12px;
+            color: var(--header-gradient-end);
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        h2:hover::before {
+            transform: scale(1.3) rotate(180deg);
+        }
+
+        .section p {
+            margin: 15px 0;
+            color: var(--text-secondary);
+            font-size: 1.05em;
+            transition: color 0.5s ease;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--success-bg-start) 0%, var(--success-bg-end) 100%);
+            padding: 22px 28px;
+            border-radius: 14px;
+            border-left: 6px solid var(--success-border);
+            margin: 20px 0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .highlight-box:hover::before {
+            left: 100%;
+        }
+
+        .highlight-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--success-text);
+            font-weight: 600;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card {
+            background: var(--info-card-bg);
+            padding: 22px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px solid var(--info-card-border);
+            transition: all 0.4s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .info-card ul {
+            margin: 12px 0 0 20px;
+            color: var(--text-secondary);
+        }
+
+        .info-card ul li {
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .info-card ul li:hover {
+            transform: translateX(5px);
+            color: var(--accent-color);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--contact-bg-start) 0%, var(--contact-bg-end) 100%);
+            padding: 30px;
+            border-radius: 14px;
+            margin-top: 35px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .contact-section h2 {
+            border: none;
+            margin-top: 0;
+            color: var(--contact-accent);
+        }
+
+        .contact-section p {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .contact-section a {
+            color: var(--contact-accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .contact-section a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--contact-accent);
+            transition: width 0.3s ease;
+        }
+
+        .contact-section a:hover::after {
+            width: 100%;
+        }
+
+        .contact-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95em;
+            transition: all 0.5s ease;
+        }
+
+        .footer p {
+            margin: 8px 0;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer p:hover {
+            opacity: 1;
+        }
+
+        strong {
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 999;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .theme-toggle-wrapper {
+                top: 10px;
+                right: 10px;
+            }
+
+            .theme-toggle {
+                width: 50px;
+                height: 50px;
+            }
+
+            .theme-icon {
+                font-size: 1.6em;
+            }
+
+            .container {
+                margin-top: 70px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 35px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header .app-name {
+                font-size: 1em;
+            }
+
+            .header::before {
+                font-size: 120px;
+                top: -20px;
+                right: -20px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .date-info {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 20px;
+            }
+
+            .info-card {
+                padding: 18px;
+            }
+
+            .info-card ul {
+                margin-left: 15px;
+            }
+
+            .highlight-box {
+                padding: 18px 20px;
+            }
+
+            .contact-section {
+                padding: 25px 20px;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.3em;
+            }
+
+            .symbol {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .header .app-name {
+                font-size: 0.9em;
+            }
+
+            .content {
+                padding: 25px 15px;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+
+            .section p {
+                font-size: 1em;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+            }
+
+            .theme-icon {
+                font-size: 1.4em;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+
+            .theme-toggle-wrapper,
+            .scroll-top,
+            .floating-symbols {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Animated Symbols -->
+    <div class="floating-symbols">
+        <div class="symbol">🪔</div>
+        <div class="symbol">📅</div>
+        <div class="symbol">🌸</div>
+        <div class="symbol">🕉️</div>
+        <div class="symbol">✨</div>
+        <div class="symbol">🌙</div>
+        <div class="symbol">☀️</div>
+        <div class="symbol">⭐</div>
+    </div>
+
+    <!-- Icon-Only Theme Toggle -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle" onclick="toggleTheme(event)" aria-label="Toggle theme" id="themeBtn">
+            <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" onclick="scrollToTop()" id="scrollTopBtn">
+        ↑
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🪔 Privacy Policy 🪔</h1>
+            <p class="app-name">Panchang Calendar</p>
+        </div>
+
+        <div class="content">
+            <div class="date-info">
+                <p><strong>Effective Date:</strong> <span>January 9, 2026</span></p>
+                <p><strong>Last Updated:</strong> <span>January 9, 2026</span></p>
+            </div>
+
+            <div class="section">
+                <h2>Introduction</h2>
+                <p>Welcome to <strong>Panchang Calendar</strong>! We are committed to protecting your privacy and
+                    ensuring a safe, transparent experience. This privacy policy explains how we handle information in
+                    our application.</p>
+            </div>
+
+            <div class="highlight-box">
+                <p>🔒 We do not collect, store, or share any personal information. Your privacy is 100% protected.</p>
+            </div>
+
+            <div class="section">
+                <h2>Information Collection</h2>
+                <p><strong>Zero Data Collection:</strong> Panchang Calendar is a completely offline application that
+                    does not collect any personal information, user data, or usage statistics. We have no access to your
+                    device information, location, contacts, or any other personal data.</p>
+            </div>
+
+            <div class="section">
+                <h2>Data Storage</h2>
+                <div class="info-card">
+                    <p><strong>100% Offline Functionality:</strong></p>
+                    <p>All calendar data including:</p>
+                    <ul>
+                        <li>Indian festivals and cultural events</li>
+                        <li>Tithi (lunar day) information</li>
+                        <li>Nakshatra (constellation) details</li>
+                        <li>Rahukaal timings</li>
+                        <li>Multilingual support (Hindi, English, Marathi)</li>
+                    </ul>
+                    <p style="margin-top: 10px;">All this data is stored locally on your device and never transmitted
+                        anywhere. We have no servers or databases collecting your information.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Permissions</h2>
+                <p>This application does not require any special permissions beyond basic app functionality. We do not
+                    access your:</p>
+                <div class="info-card">
+                    <ul>
+                        <li>Camera or microphone</li>
+                        <li>Contacts or calendar</li>
+                        <li>Location or GPS</li>
+                        <li>Photos or media files</li>
+                        <li>Phone calls or SMS</li>
+                        <li>Internet connection (app works completely offline)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Third-Party Services</h2>
+                <p>We do not use any third-party services in this application, including:</p>
+                <div class="info-card">
+                    <ul>
+                        <li>❌ No analytics or tracking services</li>
+                        <li>❌ No advertising networks</li>
+                        <li>❌ No crash reporting tools</li>
+                        <li>❌ No cloud services or databases</li>
+                        <li>❌ No social media integration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Children's Privacy</h2>
+                <p>Our application is safe for users of all ages, including children under 13. Since we do not collect
+                    any information whatsoever, there is no data collected from children or any other users.</p>
+            </div>
+
+            <div class="section">
+                <h2>Data Security</h2>
+                <p>Since we do not collect, transmit, or store any user data on external servers, there is no risk of
+                    data breaches or unauthorized access to your information. All calendar data remains securely on your
+                    device.</p>
+            </div>
+
+            <div class="section">
+                <h2>Changes to This Policy</h2>
+                <p>We may update this privacy policy from time to time to reflect changes in our practices or for other
+                    operational, legal, or regulatory reasons. Any changes will be posted on this page with an updated
+                    "Last Updated" date. We encourage you to review this policy periodically.</p>
+            </div>
+
+            <div class="contact-section">
+                <h2>Contact Us</h2>
+                <p>If you have any questions, concerns, or suggestions about this privacy policy or our app, please feel
+                    free to contact us:</p>
+                <p style="margin-top: 15px;"><strong>Email:</strong> <a
+                        href="mailto:contactfododeveloper@gmail.com">contactfododeveloper@gmail.com</a></p>
+                <p style="margin-top: 10px; font-size: 0.95em; color: var(--text-secondary);">We typically respond
+                    within 24-48 hours.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Panchang Calendar. All rights reserved.</p>
+            <p>Developed with ❤️ for cultural calendar enthusiasts</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme Management
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+
+        let clickCount = 0;
+        let clickTimer;
+
+        function toggleTheme(event) {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            const btn = document.getElementById('themeBtn');
+
+            // Theme change
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+
+            // Add icon rotation animation
+            btn.classList.add('clicked');
+            setTimeout(() => btn.classList.remove('clicked'), 800);
+
+            // Track rapid clicks
+            clickCount++;
+            clearTimeout(clickTimer);
+
+            // If clicked 5+ times quickly, trigger explosion effect
+            if (clickCount >= 5) {
+                btn.classList.add('exploding');
+                setTimeout(() => {
+                    btn.classList.remove('exploding');
+                    clickCount = 0;
+                }, 800);
+            }
+
+            // Reset counter after 1 second of no clicks
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+            }, 1000);
+        }
+
+        function updateThemeIcon(theme) {
+            const themeIcon = document.getElementById('themeIcon');
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Scroll to Top Functionality
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to floating symbols
+        document.addEventListener('mousemove', (e) => {
+            const symbols = document.querySelectorAll('.symbol');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            symbols.forEach((symbol, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed * 20;
+                const y = (mouseY - 0.5) * speed * 20;
+                symbol.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .info-card, .highlight-box').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
